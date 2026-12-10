@@ -3,35 +3,204 @@
 <head>
   <meta charset="UTF-8">
   <title>Wrekin College E-Learning Hub</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Wrekin E-Learning Hub">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0f2547">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Wrekin Hub">
-  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Picks light or dark BEFORE the page paints, so there is no flash. Leave this alone. -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('wrekin-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <!-- ================================================================
+       SAFEGUARDING LINK  (the "Report a Concern" form)
+       Kept in its own block on purpose: even if someone makes a typo in
+       the big link list below, the red Report a Concern button still works.
+       ================================================================ -->
+  <script>
+    const CONCERN_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdqkUoGpNdYnQ1_Nkbf4YvU_a8RPsLC14f1M9Bq7Q461qpJcA/viewform";
+  </script>
+
+  <!-- ================================================================
+       EDIT YOUR LINKS HERE
+       ----------------------------------------------------------------
+       Everything on the hub is built from this one block. You never
+       need to touch the HTML further down.
+
+       THE RULES (to avoid typos):
+         - Keep the quote marks "like this" around text and web addresses.
+         - Keep the comma at the end of every line / item.
+         - Don't put a double quote " inside text. Use a single one ' instead.
+
+       TO CHANGE A WEB ADDRESS  -> edit it once in section 1. It updates everywhere.
+       TO ADD A NEW LINK        -> 1) add a line in section 1 with a short unique name
+                                   2) put that same name in a card (section 4)
+                                      and/or the top bar (section 2).
+       TO REMOVE A LINK         -> delete its name from the card / top bar.
+       TO REORDER               -> move the names around inside the [ ] lists.
+       ================================================================ -->
+  <script>
+    /* ---------- 0. General settings ---------- */
+    const SETTINGS = {
+      footer: "Wrekin College E-Learning Hub — by Mr T.W. Lintern",
+      floatingConcernButton: true,   // the red "Report a Concern" button that stays on screen: true or false
+    };
+
+    /* ---------- 1. EVERY link, defined once ----------
+       label  = what pupils see
+       short  = (optional) shorter name for the top bar
+       icon   = (optional) emoji shown in the top bar
+       note   = (optional) small grey text, e.g. "school Wi-Fi only"          */
+    const LINKS = {
+      gmail:        { label: "Gmail",                 icon: "✉",       url: "https://mail.google.com/mail/u/0/#inbox" },
+      classroom:    { label: "Google Classroom",      short: "Classroom", icon: "🎓", url: "https://classroom.google.com/u/0/h" },
+      drive:        { label: "Google Drive",          short: "Drive",     icon: "📁", url: "https://drive.google.com/drive/u/0/my-drive" },
+      concern:      { label: "Report a Concern",      icon: "⚠",       url: CONCERN_URL, highlight: true },
+      calendar:     { label: "Google Calendar",       short: "Calendar",  icon: "📅", url: "https://calendar.google.com/calendar/u/0/r?tab=rc" },
+      socs:         { label: "SOCS",                  icon: "⚽",       url: "https://calendar.wrekincollege.com/" },
+      isams:        { label: "iSAMS",                 icon: "📋", url: "https://wrekin.isamshosting.cloud/" },
+      gcsepod:      { label: "GCSEPod",               icon: "🎧", url: "https://www.gcsepod.com" },
+      mobility:     { label: "Mobility Print",        icon: "🖨", url: "http://10.1.10.22:9163/setup", note: "school Wi-Fi only" },
+      study:        { label: "Study Resources",       icon: "📚", url: "https://sites.google.com/wrekincollege.com/libraryhome/study-resources?authuser=0" },
+      exams:        { label: "Exams Information",     short: "Exams",     icon: "📝", url: "https://sites.google.com/wrekincollege.com/exams/home" },
+
+      lancaster:    { label: "Lancaster Prep Timetable 26/27", url: "https://docs.google.com/spreadsheets/d/1Bc-s48noe3bJ3kxgUgg2Xysw_MwLujytBxZK_i2sUso/edit?usp=sharing" },
+      focus:        { label: "Focus on Sound",        url: "https://portal.focusonsound.com/expired/" },
+      wellbeingHome:{ label: "Wellbeing at Home",     url: "https://sites.google.com/wrekincollege.com/wrekinwellbeing/home" },
+
+      fifthMocks:   { label: "Fifth Form Mocks Revision Guide", url: "https://docs.google.com/document/d/1qLDWf1qGnNIGS2pTVBiWx8z4CxUWiZ61HRdPUdZZYnU/edit?tab=t.0" },
+
+      handbook:     { label: "Pupils Handbook",       url: "https://drive.google.com/file/d/1oVulqiXYXij9p0bqXongnJ_fIn8dms9V/view" },
+      dining:       { label: "Dining Hall Rota — Christmas 2026", url: "https://docs.google.com/document/d/1WxSnOOhp8aGmIjfIb1bjVFoq1B6tw4_Q/edit" },
+      futures:      { label: "Futures Information",   url: "https://docs.google.com/spreadsheets/d/1MfltG5A1NONAj0jQm29Hco3np67UxIN_NiIyy8GO68s/edit?gid=34136864#gid=34136864" },
+
+      juniorWell:   { label: "Junior Wellbeing App",  url: "https://drive.google.com/file/d/18XmeFVMeMjAQhUbC1qB-ycA_MVTIZvTg/view" },
+      seniorWell:   { label: "Senior Wellbeing",      url: "https://drive.google.com/file/d/18YdTwXTU52Vjo-8ydUS25VptHHpdRGTs/view" },
+      revision:     { label: "Effective Revision Strategies", url: "https://drive.google.com/drive/folders/1EcdE0m5oLcueN5OMvP-9_GXxzVewHGGt" },
+    };
+
+    /* ---------- 2. The top bar (and the phone menu), in this order ----------
+       "concern" is shown in red. It is also pinned to the top of the phone menu. */
+    const TOP_BAR = [
+      "gmail", "classroom", "drive", "concern", "calendar", "socs", "isams",
+      "gcsepod", "mobility", "study", "exams",
+    ];
+
+    /* ---------- 3. Subject cards ---------- */
+    const SUBJECTS = [
+      { name: "Computing",   tag: "Technology & digital skills",        img: "media/Computing.jpg",   url: "https://sites.google.com/wrekincollege.com/computing/home" },
+      { name: "EAL",         tag: "English as an additional language",  img: "media/EAL.jpg",         url: "https://sites.google.com/wrekincollege.com/ealdepartment/home" },
+      { name: "EPQ",         tag: "Extended project qualification",     img: "media/epq.jpg",         url: "https://sites.google.com/wrekincollege.com/epq/home" },
+      { name: "Geography",   tag: "People, places & environment",       img: "media/geography.png",   url: "https://sites.google.com/wrekincollege.com/geography/home" },
+      { name: "Library",     tag: "Resources & reading",                img: "media/Library.jpg",     url: "https://sites.google.com/wrekincollege.com/libraryhome/home" },
+      { name: "Mathematics", tag: "Numbers, logic & problem solving",   img: "media/Mathematics.jpg", url: "https://sites.google.com/wrekincollege.com/mathsv2/home" },
+      { name: "Music",       tag: "Performance & theory",               img: "media/Music.jpg",       url: "https://sites.google.com/Wrekincollege.com/musiccurriculum/" },
+      { name: "Science",     tag: "Biology, chemistry & physics",       img: "media/science.jpg",     url: "https://sites.google.com/wrekincollege.com/wrekin-science/home" },
+    ];
+
+    /* ---------- 4. The cards in the Information section, in this order ----------
+       tint can be: blue, amber, green, pink, stone
+       anchor = lets the "Wellbeing" menu item jump to that card                     */
+    const CARDS = [
+      { title: "Useful Links",     icon: "🔗", tint: "blue",
+        items: ["gmail", "classroom", "drive", "calendar", "socs", "isams", "gcsepod", "mobility",
+                "study", "exams", "lancaster", "focus", "wellbeingHome"] },
+
+      { title: "Exam Information", icon: "📝", tint: "amber",
+        items: ["fifthMocks"] },
+
+      { title: "For Pupils",       icon: "🎒", tint: "green",
+        items: ["handbook", "dining", "lancaster", "futures"] },
+
+      { title: "Wellbeing",        icon: "💚", tint: "pink", anchor: "wellbeing",
+        items: ["juniorWell", "seniorWell", "concern", "revision", "wellbeingHome"] },
+    ];
+
+    /* ---------- 5. Announcement box and Lost & Found ----------
+       Both are OFF. Change show to true (and edit the text) when you have something to say. */
+    const NOTICE = {
+      show: false,
+      title: "New",
+      text: "Write your announcement here.",
+    };
+
+    const LOST_AND_FOUND = {
+      show: false,
+      text: "Write lost property information here.",
+      url: "",          // optional: a web address to link to. Leave "" for plain text.
+    };
+  </script>
+
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+      color-scheme: light;
       --navy: #0f2547;
       --navy-mid: #1a3a6e;
       --navy-light: #2a5ca8;
       --accent: #c9a84c;
       --accent-light: #e8c97a;
-      --cream: #f7f4ef;
-      --surface: #ffffff;
+      --cream: #f7f4ef;            /* page background */
+      --surface: #ffffff;          /* cards */
       --border: rgba(15,37,71,0.1);
       --text-primary: #0f2547;
       --text-secondary: #4a5568;
-      --text-muted: #8896a7;
+      --text-muted: #6b7a8f;
+      --hover-bg: #f7f4ef;
+      --hover-text: #0f2547;
       --radius: 14px;
       --radius-sm: 8px;
+
+      --concern-text: #c0392b;
+      --concern-bg: #fdf0ee;
+      --concern-bg-hover: #faddda;
+      --concern-border: rgba(192,57,43,0.2);
+
+      --tint-blue: #e8f0fb;
+      --tint-amber: #faeeda;
+      --tint-green: #eaf3de;
+      --tint-pink: #fbeaf0;
+      --tint-stone: #f1efe8;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --cream: #0a1322;
+      --surface: #121f36;
+      --border: rgba(255,255,255,0.1);
+      --text-primary: #e9eef7;
+      --text-secondary: #b8c4d8;
+      --text-muted: #8f9db6;
+      --hover-bg: rgba(255,255,255,0.06);
+      --hover-text: #ffffff;
+
+      --concern-text: #ff9f94;
+      --concern-bg: rgba(231,76,60,0.16);
+      --concern-bg-hover: rgba(231,76,60,0.26);
+      --concern-border: rgba(231,76,60,0.4);
+
+      --tint-blue: rgba(90,150,230,0.2);
+      --tint-amber: rgba(232,170,70,0.2);
+      --tint-green: rgba(120,190,80,0.18);
+      --tint-pink: rgba(235,100,150,0.18);
+      --tint-stone: rgba(255,255,255,0.1);
     }
 
     html { scroll-behavior: smooth; }
@@ -48,7 +217,8 @@
       position: sticky; top: 0; z-index: 100;
       background: var(--navy);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 2rem; height: 58px;
+      padding: env(safe-area-inset-top) max(2rem, env(safe-area-inset-right)) 0 max(2rem, env(safe-area-inset-left));
+      height: calc(58px + env(safe-area-inset-top));
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .topbar-logo {
@@ -92,6 +262,18 @@
       padding: 7px 14px; cursor: pointer; transition: background 0.15s;
     }
     .topbar-search-form button:hover { background: var(--accent-light); }
+
+    .theme-toggle {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08);
+      color: #fff; font-size: 16px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .theme-toggle:hover { background: rgba(255,255,255,0.18); }
+    .theme-toggle:focus-visible, .menu-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     .menu-btn {
       display: none; background: none; border: none; cursor: pointer;
@@ -149,6 +331,7 @@
       display: flex; gap: 0; overflow-x: auto; align-items: center;
       justify-content: center;
       scrollbar-width: none;
+      min-height: 49px;
     }
     .quicklinks::-webkit-scrollbar { display: none; }
     .quicklinks a {
@@ -158,20 +341,20 @@
       transition: color 0.15s, border-color 0.15s;
       display: flex; align-items: center; gap: 6px;
     }
-    .quicklinks a:hover { color: var(--navy); border-bottom-color: var(--accent); }
+    .quicklinks a:hover { color: var(--hover-text); border-bottom-color: var(--accent); }
     .quicklinks-icon { font-size: 14px; }
-    .quicklinks-concern {
-      font-size: 13px; color: #c0392b !important;
+    .quicklinks a.quicklinks-concern {
+      font-size: 13px; color: var(--concern-text);
       text-decoration: none; white-space: nowrap;
       padding: 10px 16px; margin: 4px 4px;
       border-radius: 6px;
-      background: #fdf0ee;
-      border: 1px solid rgba(192,57,43,0.2);
+      background: var(--concern-bg);
+      border: 1px solid var(--concern-border);
       font-weight: 500;
       display: flex; align-items: center; gap: 6px;
       transition: background 0.15s;
     }
-    .quicklinks-concern:hover { background: #faddda; }
+    .quicklinks a.quicklinks-concern:hover { background: var(--concern-bg-hover); color: var(--concern-text); }
 
     /* ── LAYOUT ── */
     .page-content { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.5rem 3rem; }
@@ -203,6 +386,7 @@
       box-shadow: 0 12px 32px rgba(15,37,71,0.12);
       border-color: rgba(201,168,76,0.4);
     }
+    :root[data-theme="dark"] .subj-card:hover { box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
     .subj-card-img {
       width: 100%; height: 110px; object-fit: cover; display: block;
     }
@@ -237,6 +421,11 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 14px; flex-shrink: 0;
     }
+    .tint-blue  { background: var(--tint-blue); }
+    .tint-amber { background: var(--tint-amber); }
+    .tint-green { background: var(--tint-green); }
+    .tint-pink  { background: var(--tint-pink); }
+    .tint-stone { background: var(--tint-stone); }
     .info-card-title {
       font-family: 'Sora', sans-serif;
       font-size: 13px; font-weight: 500; color: var(--text-primary);
@@ -250,8 +439,19 @@
       gap: 8px;
     }
     .info-link:last-child { border-bottom: none; }
-    .info-link:hover { background: var(--cream); color: var(--navy); }
+    .info-link:hover { background: var(--hover-bg); color: var(--hover-text); }
     .info-link-arrow { color: var(--text-muted); font-size: 11px; flex-shrink: 0; }
+    .info-link-note { color: var(--text-muted); font-size: 11px; margin-left: 4px; }
+    .info-text { padding: 12px 16px; font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+    .side-col { display: flex; flex-direction: column; gap: 14px; }
+    .build-error {
+      grid-column: 1 / -1;
+      background: var(--concern-bg); color: var(--text-primary);
+      border: 1px solid var(--concern-border); border-radius: var(--radius);
+      padding: 1rem 1.25rem; font-size: 14px; line-height: 1.6;
+    }
+    .build-error a { color: var(--concern-text); font-weight: 600; }
 
     /* ── NOTICE CARD ── */
     .notice-card {
@@ -269,34 +469,53 @@
       letter-spacing: 0.08em; text-transform: uppercase;
       padding: 3px 10px; border-radius: 20px; width: fit-content;
     }
-    .notice-text { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+    .notice-text { font-size: 13px; color: rgba(255,255,255,0.78); line-height: 1.6; }
     .notice-card-lost {
       background: var(--surface);
       border-radius: var(--radius);
       border: 1px solid var(--border);
-      overflow: hidden; margin-top: 14px;
+      overflow: hidden;
     }
 
     /* ── FOOTER ── */
     .footer {
       background: var(--navy);
-      padding: 1.5rem 2rem;
+      padding: 1.5rem 2rem calc(1.5rem + env(safe-area-inset-bottom));
       text-align: center;
-      font-size: 12px; color: rgba(255,255,255,0.3);
+      font-size: 12px; color: rgba(255,255,255,0.45);
     }
+    .has-fab .footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+
+    /* ── FLOATING "REPORT A CONCERN" BUTTON ── */
+    .fab-concern {
+      position: fixed; z-index: 90;
+      right: calc(16px + env(safe-area-inset-right));
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      display: flex; align-items: center; gap: 8px;
+      padding: 12px 18px; border-radius: 999px;
+      background: #c0392b; color: #fff;
+      font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      transition: transform 0.15s, background 0.15s;
+    }
+    .fab-concern:hover { background: #a93226; transform: translateY(-2px); }
+    .fab-concern:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #c0392b; }
+    .fab-concern[hidden] { display: none; }
 
     /* ── MOBILE ── */
     @media (max-width: 768px) {
+      .topbar { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
       .topbar-nav, .topbar-search-form { display: none; }
       .menu-btn { display: flex; }
       .hero { padding: 2.5rem 1.25rem 2rem; }
       .page-content { padding: 1.5rem 1rem 2rem; }
-      .quicklinks { padding: 0 1rem; }
+      .quicklinks { padding: 0 1rem; justify-content: flex-start; }
     }
 
     /* ── MOBILE NAV ── */
     .mobile-nav {
-      display: none; position: fixed; inset: 58px 0 0 0;
+      display: none; position: fixed; inset: calc(58px + env(safe-area-inset-top)) 0 0 0;
       background: var(--navy); z-index: 99;
       flex-direction: column; padding: 1rem;
       overflow-y: auto;
@@ -308,6 +527,8 @@
       border-bottom: 1px solid rgba(255,255,255,0.06);
     }
     .mobile-nav a:hover { color: #fff; }
+    .mobile-nav a.mobile-concern { color: #ffaaa0; font-weight: 500; }
+    .menu-note { opacity: 0.6; font-size: 12px; }
     .mobile-nav .mobile-search {
       display: flex; gap: 0; margin-bottom: 1rem;
     }
@@ -332,14 +553,6 @@
     }
     .hero-inner { animation: fadeUp 0.7s ease both; }
     .subj-card  { animation: fadeUp 0.5s ease both; }
-    .subj-card:nth-child(1) { animation-delay: 0.05s; }
-    .subj-card:nth-child(2) { animation-delay: 0.10s; }
-    .subj-card:nth-child(3) { animation-delay: 0.15s; }
-    .subj-card:nth-child(4) { animation-delay: 0.20s; }
-    .subj-card:nth-child(5) { animation-delay: 0.25s; }
-    .subj-card:nth-child(6) { animation-delay: 0.30s; }
-    .subj-card:nth-child(7) { animation-delay: 0.35s; }
-    .subj-card:nth-child(8) { animation-delay: 0.40s; }
   </style>
 </head>
 <body>
@@ -361,13 +574,14 @@
         <input type="text" name="q" placeholder="Search Google…">
         <button type="submit">Search</button>
       </form>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch between light and dark mode">🌙</button>
       <button class="menu-btn" onclick="toggleMobileNav()" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <!-- MOBILE NAV -->
+  <!-- MOBILE NAV (the link items are added automatically from the list at the top of this file) -->
   <div class="mobile-nav" id="mobileNav">
     <form class="mobile-search" action="https://www.google.com/search" method="GET" target="_blank">
       <input type="text" name="q" placeholder="Search Google…">
@@ -377,12 +591,6 @@
     <a href="#subjects" onclick="closeMobileNav()">Subjects</a>
     <a href="#information" onclick="closeMobileNav()">Information</a>
     <a href="#wellbeing" onclick="closeMobileNav()">Wellbeing</a>
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdqkUoGpNdYnQ1_Nkbf4YvU_a8RPsLC14f1M9Bq7Q461qpJcA/viewform" style="color:#e8a09a; font-weight:500;">⚠ Report a Concern</a>
-    <a href="https://mail.google.com/mail/u/0/#inbox">Gmail</a>
-    <a href="https://classroom.google.com/u/0/h">Google Classroom</a>
-    <a href="https://drive.google.com/drive/u/0/my-drive">Google Drive</a>
-    <a href="https://calendar.wrekincollege.com/">SOCS</a>
-    <a href="https://wrekin.isamshosting.cloud/">iSAMS</a>
   </div>
 
   <!-- HERO -->
@@ -395,180 +603,28 @@
     </div>
   </section>
 
-  <!-- QUICK LINKS STRIP -->
-  <div class="quicklinks">
-    <a href="https://mail.google.com/mail/u/0/#inbox"><span class="quicklinks-icon">✉</span> Gmail</a>
-    <a href="https://classroom.google.com/u/0/h"><span class="quicklinks-icon">🎓</span> Classroom</a>
-    <a href="https://drive.google.com/drive/u/0/my-drive"><span class="quicklinks-icon">📁</span> Drive</a>
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdqkUoGpNdYnQ1_Nkbf4YvU_a8RPsLC14f1M9Bq7Q461qpJcA/viewform" class="quicklinks-concern"><span class="quicklinks-icon">⚠</span> Report a Concern</a>
-    <a href="https://calendar.google.com/calendar/u/0/r?tab=rc"><span class="quicklinks-icon">📅</span> Calendar</a>
-    <a href="https://calendar.wrekincollege.com/"><span class="quicklinks-icon">⚽</span> SOCS</a>
-    <a href="https://wrekin.isamshosting.cloud/"><span class="quicklinks-icon">📋</span> iSAMS</a>
-    <a href="https://www.gcsepod.com"><span class="quicklinks-icon">🎧</span> GCSEPod</a>
-    <a href="http://10.1.10.22:9163/setup"><span class="quicklinks-icon">🖨</span> Mobility Print</a>
-    <a href="https://sites.google.com/wrekincollege.com/libraryhome/study-resources?authuser=0"><span class="quicklinks-icon">📚</span> Study Resources</a>
-    <a href="https://sites.google.com/wrekincollege.com/exams/home"><span class="quicklinks-icon">📝</span> Exams</a>
-  </div>
+  <!-- QUICK LINKS STRIP (built from TOP_BAR) -->
+  <div class="quicklinks" id="quicklinks"></div>
 
   <!-- MAIN CONTENT -->
   <main class="page-content">
 
-    <!-- SUBJECTS -->
     <section id="subjects">
       <div class="section-heading">Subjects</div>
-      <div class="subjects-grid">
-
-        <a class="subj-card" href="https://sites.google.com/wrekincollege.com/computing/home">
-          <img class="subj-card-img" src="media/Computing.jpg" alt="Computing">
-          <div class="subj-card-body">
-            <div class="subj-card-name">Computing</div>
-            <div class="subj-card-tag">Technology &amp; digital skills</div>
-          </div>
-        </a>
-
-        <a class="subj-card" href="https://sites.google.com/wrekincollege.com/ealdepartment/home">
-          <img class="subj-card-img" src="media/EAL.jpg" alt="EAL">
-          <div class="subj-card-body">
-            <div class="subj-card-name">EAL</div>
-            <div class="subj-card-tag">English as an additional language</div>
-          </div>
-        </a>
-
-        <a class="subj-card" href="https://sites.google.com/wrekincollege.com/epq/home">
-          <img class="subj-card-img" src="media/epq.jpg" alt="EPQ">
-          <div class="subj-card-body">
-            <div class="subj-card-name">EPQ</div>
-            <div class="subj-card-tag">Extended project qualification</div>
-          </div>
-        </a>
-
-        <a class="subj-card" href="https://sites.google.com/wrekincollege.com/geography/home">
-          <img class="subj-card-img" src="media/geography.png" alt="Geography">
-          <div class="subj-card-body">
-            <div class="subj-card-name">Geography</div>
-            <div class="subj-card-tag">People, places &amp; environment</div>
-          </div>
-        </a>
-
-        <a class="subj-card" href="https://sites.google.com/wrekincollege.com/libraryhome/home">
-          <img class="subj-card-img" src="media/Library.jpg" alt="Library">
-          <div class="subj-card-body">
-            <div class="subj-card-name">Library</div>
-            <div class="subj-card-tag">Resources &amp; reading</div>
-          </div>
-        </a>
-
-        <a class="subj-card" href="https://sites.google.com/wrekincollege.com/mathsv2/home">
-          <img class="subj-card-img" src="media/Mathematics.jpg" alt="Mathematics">
-          <div class="subj-card-body">
-            <div class="subj-card-name">Mathematics</div>
-            <div class="subj-card-tag">Numbers, logic &amp; problem solving</div>
-          </div>
-        </a>
-
-        <a class="subj-card" href="https://sites.google.com/Wrekincollege.com/musiccurriculum/">
-          <img class="subj-card-img" src="media/Music.jpg" alt="Music">
-          <div class="subj-card-body">
-            <div class="subj-card-name">Music</div>
-            <div class="subj-card-tag">Performance &amp; theory</div>
-          </div>
-        </a>
-
-        <a class="subj-card" href="https://sites.google.com/wrekincollege.com/wrekin-science/home">
-          <img class="subj-card-img" src="media/science.jpg" alt="Science">
-          <div class="subj-card-body">
-            <div class="subj-card-name">Science</div>
-            <div class="subj-card-tag">Biology, chemistry &amp; physics</div>
-          </div>
-        </a>
-
-      </div>
+      <div class="subjects-grid" id="subjectsGrid"></div>
     </section>
 
-    <!-- INFORMATION -->
     <section id="information">
       <div class="section-heading">Information</div>
-      <div class="info-grid">
-
-        <!-- Useful Links -->
-        <div class="info-card">
-          <div class="info-card-head">
-            <div class="info-card-head-icon" style="background:#e8f0fb;">🔗</div>
-            <div class="info-card-title">Useful Links</div>
-          </div>
-          <a class="info-link" href="https://mail.google.com/mail/u/0/#inbox">Gmail <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="https://classroom.google.com/u/0/h">Google Classroom <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="https://calendar.wrekincollege.com/">SOCS <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="https://calendar.google.com/calendar/u/0/r?tab=rc">Google Calendar <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="https://drive.google.com/drive/u/0/my-drive">Google Drive <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="https://wrekin.isamshosting.cloud/">iSAMS <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="http://10.1.10.22:9163/setup">Mobility Print <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="https://www.gcsepod.com">GCSEPod <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="https://sites.google.com/wrekincollege.com/libraryhome/study-resources?authuser=0">Study Resources <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="https://docs.google.com/spreadsheets/d/1Bc-s48noe3bJ3kxgUgg2Xysw_MwLujytBxZK_i2sUso/edit?usp=sharing">Lancaster Prep Timetable 26/27 <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="https://sites.google.com/wrekincollege.com/exams/home">Exams Information <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="https://portal.focusonsound.com/expired/">Focus on Sound <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="https://sites.google.com/wrekincollege.com/wrekinwellbeing/home">Wellbeing at Home <span class="info-link-arrow">↗</span></a>
-        </div>
-
-        <!-- Exam Information -->
-        <div class="info-card">
-          <div class="info-card-head">
-            <div class="info-card-head-icon" style="background:#faeeda;">📝</div>
-            <div class="info-card-title">Exam Information</div>
-          </div>
-            <a class="info-link" href="https://docs.google.com/document/d/1qLDWf1qGnNIGS2pTVBiWx8z4CxUWiZ61HRdPUdZZYnU/edit?tab=t.0">Fifth Form Mocks Revision Guide<span class="info-link-arrow">↗</span></a>
-          </div>
-         
-
-        <!-- For Pupils -->
-        <div class="info-card">
-          <div class="info-card-head">
-            <div class="info-card-head-icon" style="background:#eaf3de;">🎒</div>
-            <div class="info-card-title">For Pupils</div>
-          </div>
-          <a class="info-link" href="https://drive.google.com/file/d/1oVulqiXYXij9p0bqXongnJ_fIn8dms9V/view">Pupils Handbook <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="https://docs.google.com/document/d/1WxSnOOhp8aGmIjfIb1bjVFoq1B6tw4_Q/edit">Dining Hall Rota — Christmas 2026 <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="https://docs.google.com/spreadsheets/d/1Bc-s48noe3bJ3kxgUgg2Xysw_MwLujytBxZK_i2sUso/edit?usp=sharing">Lancaster Prep Timetable 26/27 <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="https://docs.google.com/spreadsheets/d/1MfltG5A1NONAj0jQm29Hco3np67UxIN_NiIyy8GO68s/edit?gid=34136864#gid=34136864">Futures Information <span class="info-link-arrow">↗</span></a>
-        </div>
-
-        <!-- Wellbeing -->
-        <div id="wellbeing" class="info-card">
-          <div class="info-card-head">
-            <div class="info-card-head-icon" style="background:#fbeaf0;">💚</div>
-            <div class="info-card-title">Wellbeing</div>
-          </div>
-          <a class="info-link" href="https://drive.google.com/file/d/18XmeFVMeMjAQhUbC1qB-ycA_MVTIZvTg/view">Junior Wellbeing App <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="https://drive.google.com/file/d/18YdTwXTU52Vjo-8ydUS25VptHHpdRGTs/view">Senior Wellbeing <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdqkUoGpNdYnQ1_Nkbf4YvU_a8RPsLC14f1M9Bq7Q461qpJcA/viewform">Report a Concern <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="https://drive.google.com/drive/folders/1EcdE0m5oLcueN5OMvP-9_GXxzVewHGGt">Effective Revision Strategies <span class="info-link-arrow">↗</span></a>
-          <a class="info-link" href="https://sites.google.com/wrekincollege.com/wrekinwellbeing/home">Wellbeing at Home <span class="info-link-arrow">↗</span></a>
-        </div>
-
-        <!-- Announcements -->
-        <div style="display:flex; flex-direction:column; gap:14px;">
-          <div class="notice-card">
-            <div class="notice-badge">&#x2605; New</div>
-            <div class="notice-text">Newly announced items are displayed here. Add your latest news, links or reminders in this space.</div>
-          </div>
-          <div class="notice-card-lost">
-            <div class="info-card-head">
-              <div class="info-card-head-icon" style="background:#f1efe8;">🔍</div>
-              <div class="info-card-title">Lost &amp; Found</div>
-            </div>
-            <a class="info-link" href="#">Lost items information goes here <span class="info-link-arrow">↗</span></a>
-          </div>
-        </div>
-
-      </div>
+      <div class="info-grid" id="infoGrid"></div>
     </section>
 
   </main>
 
-  <footer class="footer">
-    Wrekin College E-Learning Hub &mdash; by Mr T.W. Lintern
-  </footer>
+  <footer class="footer" id="footer"></footer>
+
+  <!-- Floating Report a Concern button (address comes from CONCERN_URL at the top) -->
+  <a class="fab-concern" id="fabConcern" href="#" hidden><span aria-hidden="true">⚠</span> Report a Concern</a>
 
   <script>
     function toggleMobileNav() {
@@ -577,20 +633,152 @@
     function closeMobileNav() {
       document.getElementById('mobileNav').classList.remove('open');
     }
-    window.addEventListener('scroll', function() {
-      if (window.scrollY > 10) {
-        document.querySelector('.topbar').style.boxShadow = '0 2px 16px rgba(15,37,71,0.18)';
-      } else {
-        document.querySelector('.topbar').style.boxShadow = 'none';
-      }
+    window.addEventListener('scroll', function () {
+      document.querySelector('.topbar').style.boxShadow =
+        window.scrollY > 10 ? '0 2px 16px rgba(15,37,71,0.18)' : 'none';
     });
   </script>
+
+  <!-- Builds the page from the list at the top of this file. You should not need to edit this. -->
+  <script>
+    (function () {
+      var esc = function (s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      };
+
+      try {
+        var linkById = function (id) {
+          var l = LINKS[id];
+          if (!l) console.warn('Hub: there is no link called "' + id + '" in the LINKS list.');
+          return l;
+        };
+
+        /* Top bar */
+        var bar = TOP_BAR.map(linkById).filter(Boolean);
+        document.getElementById('quicklinks').innerHTML = bar.map(function (l) {
+          return '<a href="' + esc(l.url) + '"' +
+            (l.highlight ? ' class="quicklinks-concern"' : '') +
+            (l.note ? ' title="' + esc(l.label + ' (' + l.note + ')') + '"' : '') + '>' +
+            '<span class="quicklinks-icon">' + esc(l.icon || '') + '</span> ' + esc(l.short || l.label) + '</a>';
+        }).join('');
+
+        /* Phone menu: concern first, then the rest of the top bar */
+        var menuHtml = bar.filter(function (l) { return l.highlight; }).map(function (l) {
+          return '<a class="mobile-concern" href="' + esc(l.url) + '">' + esc(l.icon || '') + ' ' + esc(l.label) + '</a>';
+        }).join('') + bar.filter(function (l) { return !l.highlight; }).map(function (l) {
+          return '<a href="' + esc(l.url) + '">' + esc(l.label) +
+            (l.note ? ' <span class="menu-note">(' + esc(l.note) + ')</span>' : '') + '</a>';
+        }).join('');
+        document.getElementById('mobileNav').insertAdjacentHTML('beforeend', menuHtml);
+
+        /* Subjects */
+        document.getElementById('subjectsGrid').innerHTML = SUBJECTS.map(function (s, i) {
+          return '<a class="subj-card" href="' + esc(s.url) + '" style="animation-delay:' + (0.05 * (i + 1)).toFixed(2) + 's">' +
+            '<img class="subj-card-img" src="' + esc(s.img) + '" alt="' + esc(s.name) + '">' +
+            '<div class="subj-card-body"><div class="subj-card-name">' + esc(s.name) + '</div>' +
+            '<div class="subj-card-tag">' + esc(s.tag) + '</div></div></a>';
+        }).join('');
+
+        /* Information cards */
+        var infoLink = function (id) {
+          var l = linkById(id);
+          if (!l) return '';
+          return '<a class="info-link" href="' + esc(l.url) + '"><span>' + esc(l.label) +
+            (l.note ? '<span class="info-link-note">(' + esc(l.note) + ')</span>' : '') +
+            '</span><span class="info-link-arrow">↗</span></a>';
+        };
+        var grid = document.getElementById('infoGrid');
+        grid.innerHTML = CARDS.map(function (c) {
+          return '<div class="info-card"' + (c.anchor ? ' id="' + esc(c.anchor) + '"' : '') + '>' +
+            '<div class="info-card-head"><div class="info-card-head-icon tint-' + esc(c.tint || 'stone') + '">' + esc(c.icon || '') + '</div>' +
+            '<div class="info-card-title">' + esc(c.title) + '</div></div>' +
+            (c.items || []).map(infoLink).join('') + '</div>';
+        }).join('');
+
+        /* Announcement + Lost & Found (only if switched on) */
+        var side = '';
+        if (NOTICE.show) {
+          side += '<div class="notice-card"><div class="notice-badge">★ ' + esc(NOTICE.title || 'New') + '</div>' +
+                  '<div class="notice-text">' + esc(NOTICE.text) + '</div></div>';
+        }
+        if (LOST_AND_FOUND.show) {
+          side += '<div class="notice-card-lost"><div class="info-card-head">' +
+            '<div class="info-card-head-icon tint-stone">🔍</div><div class="info-card-title">Lost &amp; Found</div></div>' +
+            (LOST_AND_FOUND.url
+              ? '<a class="info-link" href="' + esc(LOST_AND_FOUND.url) + '"><span>' + esc(LOST_AND_FOUND.text) + '</span><span class="info-link-arrow">↗</span></a>'
+              : '<div class="info-text">' + esc(LOST_AND_FOUND.text) + '</div>') + '</div>';
+        }
+        if (side) grid.insertAdjacentHTML('beforeend', '<div class="side-col">' + side + '</div>');
+
+        /* Footer */
+        document.getElementById('footer').textContent = SETTINGS.footer;
+
+      } catch (e) {
+        console.error(e);
+        var box = document.getElementById('infoGrid');
+        if (box) {
+          box.innerHTML = '<div class="build-error"><strong>The link list could not load.</strong> ' +
+            'There is probably a typo in the “EDIT YOUR LINKS HERE” section at the top of index.html ' +
+            '(a missing comma, quote mark or bracket).' +
+            (typeof CONCERN_URL !== 'undefined' ? '<br><br>If you need to raise a concern, <a href="' + esc(CONCERN_URL) + '">use this form</a>.' : '') +
+            '<br><small>' + esc(e && e.message) + '</small></div>';
+        }
+      }
+    })();
+  </script>
+
+  <!-- Floating Report a Concern button -->
+  <script>
+    (function () {
+      try {
+        if (typeof SETTINGS !== 'undefined' && SETTINGS.floatingConcernButton === false) return;
+        if (typeof CONCERN_URL === 'undefined') return;
+        var a = document.getElementById('fabConcern');
+        a.href = CONCERN_URL;
+        a.hidden = false;
+        document.body.classList.add('has-fab');
+      } catch (e) { console.error(e); }
+    })();
+  </script>
+
+  <!-- Light / dark mode toggle -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      function paint() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        btn.textContent = dark ? '☀️' : '🌙';
+        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('wrekin-theme', next); } catch (e) {}
+        paint();
+      });
+      // If the pupil has never pressed the toggle, follow their device setting live.
+      if (window.matchMedia) {
+        var mq = matchMedia('(prefers-color-scheme: dark)');
+        var follow = function (e) {
+          var saved = null;
+          try { saved = localStorage.getItem('wrekin-theme'); } catch (_) {}
+          if (!saved) { root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); paint(); }
+        };
+        if (mq.addEventListener) mq.addEventListener('change', follow); else if (mq.addListener) mq.addListener(follow);
+      }
+      paint();
+    })();
+  </script>
+
   <script>
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
+      window.addEventListener("load", function () {
         navigator.serviceWorker.register("sw.js")
-          .then(reg => console.log("SW registered:", reg.scope))
-          .catch(err => console.warn("SW failed:", err));
+          .then(function (reg) { console.log("SW registered:", reg.scope); })
+          .catch(function (err) { console.warn("SW failed:", err); });
       });
     }
   </script>
